@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Enkripsi Kael</title>
+    <style>
+        body {
+            background-color: #0d0d0d;
+            color: #00d4ff; /* Biru teknologi yang lebih modern */
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        #terminal {
+            width: 85%;
+            max-width: 500px;
+            background: rgba(10, 10, 10, 0.95);
+            padding: 30px;
+            border: 2px solid #00d4ff;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+            border-radius: 10px;
+        }
+
+        .hidden { display: none; }
+
+        input {
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid #00d4ff;
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            outline: none;
+            width: 100%;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        button {
+            background: #00d4ff;
+            color: #0d0d0d;
+            border: none;
+            padding: 12px 25px;
+            margin-top: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            width: 100%;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        button:hover { background: #0088cc; transform: scale(1.05); }
+
+        #abort-btn {
+            background: #ff4d4d;
+            color: white;
+            position: absolute;
+            width: auto;
+        }
+
+        .heart { color: #ff4d4d; font-size: 1.5rem; }
+        
+        .typing-text {
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="terminal">
+        <div id="login-screen">
+            <p style="text-align: center;">[ SYSTEM LOCK: AUTHORIZED ACCESS ONLY ]</p>
+            <p style="margin-top: 20px;">Masukkan Kode Identitas Agen:</p>
+            <input type="text" id="pass-input" placeholder="Siapa namamu?" autofocus>
+            <button onclick="checkPass()">VERIFIKASI DATA</button>
+            <p id="error-msg" style="color: #ff4d4d; font-size: 0.8rem; margin-top: 10px; display: none;">
+                [!] Akses Ditolak. Identitas tidak dikenali oleh sistem Kael.
+            </p>
+        </div>
+
+        <div id="briefing-screen" class="hidden">
+            <p style="color: #888;">LOG: Berhasil masuk ke server pribadi Kael...</p>
+            <h3 style="color: #fff;">Halo, Yujien. <span class="heart">❤</span></h3>
+            
+            <div class="typing-text">
+                <p>> Mission ID: #00-LOVE</p>
+                <p>> Partner: Kael</p>
+                <p>---</p>
+                <p>Yujien, setelah sekian lama kita berpetualang di dunia roleplay ini, sistem hatiku nggak bisa lagi menganggap ini cuma sekadar cerita.</p>
+                <p>Aku mau kita nulis cerita yang baru, bukan sebagai karakter, tapi sebagai kita yang sebenarnya.</p>
+                <p><strong>Yujien, mau nggak jadi partner hidup Kael yang sesungguhnya?</strong></p>
+            </div>
+            
+            <div style="height: 120px; position: relative; margin-top: 20px;">
+                <button onclick="acceptMission()">[ TERIMA MISI ]</button>
+                <button id="abort-btn" onmouseover="moveButton()">[ BATALKAN ]</button>
+            </div>
+        </div>
+
+        <div id="success-screen" class="hidden" style="text-align: center;">
+            <h1 class="heart">❤ MISSION STARTED ❤</h1>
+            <p>Sistem Terkoneksi Sepenuhnya.</p>
+            <p style="color: #fff; font-size: 1.1rem;">Kael & Yujien: Official.</p>
+            <p style="margin-top: 20px; font-size: 0.8rem; color: #888;">Tunggu aku di misi-misi selanjutnya ya!</p>
+        </div>
+    </div>
+
+    <script>
+        function checkPass() {
+            const input = document.getElementById('pass-input').value.trim().toLowerCase();
+            const errorMsg = document.getElementById('error-msg');
+            
+            // Sistem pencocokkan nama Yujien (tidak sensitif huruf besar/kecil)
+            if(input === "yujien") {
+                document.getElementById('login-screen').classList.add('hidden');
+                document.getElementById('briefing-screen').classList.remove('hidden');
+            } else {
+                errorMsg.style.display = 'block';
+                document.getElementById('pass-input').value = "";
+            }
+        }
+
+        function moveButton() {
+            const btn = document.getElementById('abort-btn');
+            // Menghitung batas area aman agar tombol tidak keluar layar
+            const x = Math.random() * (window.innerWidth - btn.clientWidth - 50);
+            const y = Math.random() * (window.innerHeight - btn.clientHeight - 50);
+            
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function acceptMission() {
+            document.getElementById('briefing-screen').classList.add('hidden');
+            document.getElementById('success-screen').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
